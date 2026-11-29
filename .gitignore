@@ -1,0 +1,15 @@
+node_modules/
+dist/
+output/
+.local/
+*.zip
+public/wasm/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+/Aurora-Noel/deploy/

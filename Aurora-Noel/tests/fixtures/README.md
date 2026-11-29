@@ -1,0 +1,3 @@
+摄像头回归测试使用《OK Sign》的 250 像素缩略图。原作者 Steven H. Keys，原图由 Cheeser1 等人处理，采用 CC BY 2.5。测试对图片缩放、补边并转为视频帧，仅在测试浏览器内使用。[作品及编辑记录](https://commons.wikimedia.org/wiki/File:OK_Sign.jpg) · [作者](https://www.keysphotography.com/) · [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/)
+
+Camera regression tests use a 250-pixel thumbnail of “OK Sign” by Steven H. Keys. Cheeser1 and other Wikimedia contributors retouched the image. Tests resize it, add padding and convert it into video frames. The photograph is licensed under CC BY 2.5. [Source and edit history](https://commons.wikimedia.org/wiki/File:OK_Sign.jpg) · [Steven H. Keys](https://www.keysphotography.com/) · [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/)
