@@ -119,7 +119,7 @@ export class GestureController {
         }
         const elapsed = Math.max(0, t - this.lastPair);
         this.lastPair = t;
-        if (t - this.pairStart >= 250) {
+        if (t - this.pairStart >= 160) {
           const weight = -Math.expm1(-elapsed / 38);
           const smoothed = this.zoomGap + (gap - this.zoomGap) * weight;
           const limit = Math.exp(Math.min(0.22, elapsed / 300));
@@ -210,7 +210,7 @@ export class GestureController {
         this.holdSince += Math.max(0, observationGap - 160);
       }
       if (this.holdSince < 0) this.holdSince = t;
-      if (t - this.holdSince >= (this.desktop ? 280 : 320)) {
+      if (t - this.holdSince >= (this.desktop ? 220 : 250)) {
         this.actions.open();
         this.waitForPinchRelease = true;
         this.openedThisHold = true;

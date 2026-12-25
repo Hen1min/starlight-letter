@@ -29,8 +29,10 @@ function resolve(code: string) {
 export async function initializeLocale() {
   let saved = '';
   try { saved = localStorage.getItem(storageKey) || ''; } catch {}
-  const preferences = [saved, ...(navigator.languages || []), navigator.language || ''];
-  const chosen = preferences.map(resolve).find(Boolean) || 'en';
+  // This edition is a Chinese gift. Start in Chinese even when the browser is
+  // set to English; the globe control still lets the reader choose any of the
+  // bundled languages and remembers that explicit choice.
+  const chosen = resolve(saved) || 'zh-CN';
   try { await selectLocale(chosen); }
   catch { await selectLocale('zh-CN'); }
 }

@@ -1,20 +1,25 @@
 export const recognition = {
-  poseSmoothingMs: 58,
-  confirmMs: 250,
-  cooldownMs: 270,
+  // The original values were deliberately conservative (58ms smoothing, 250ms
+  // confirmation, 270ms cooldown). On a real webcam that reads as a noticeable
+  // half-beat delay. Keep a little hysteresis, but react sooner.
+  poseSmoothingMs: 36,
+  confirmMs: 170,
+  cooldownMs: 180,
   pinchOn: 0.27,
   pinchOff: 0.42,
-  foldedRatio: 1.09,
-  extendedRatio: 1.2,
+  // Real hands are rarely perfectly straight or fully curled. A smaller dead
+  // zone makes natural open palms and relaxed fists classify more reliably.
+  foldedRatio: 1.11,
+  extendedRatio: 1.16,
   lostMs: 450,
   fps: 30,
 };
 
 export const modelOptions = {
   numHands: 2,
-  minHandDetectionConfidence: 0.48,
-  minHandPresenceConfidence: 0.48,
-  minTrackingConfidence: 0.52,
+  minHandDetectionConfidence: 0.42,
+  minHandPresenceConfidence: 0.42,
+  minTrackingConfidence: 0.46,
 };
 
 export type CameraPlatform = 'desktop' | 'ios' | 'android' | 'touch';

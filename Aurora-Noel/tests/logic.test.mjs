@@ -38,6 +38,22 @@ test('gesture holds, release hysteresis, mirrored hands and tracking loss', () =
     assert.equal(c.update([], (t += 600)).pose, 'neutral');
   }
 });
+test('tuned recognition settles a clear fist or palm within 250ms without reacting to one stray frame', () => {
+  for (const profile of ['mobile', 'desktop']) {
+    const c = new GestureClassifier(profile);
+    let t = 0;
+    const dt = 1000 / 30;
+    for (let i = 0; i < 20; i++) c.update(points('palm'), (t += dt), 16 / 9);
+    assert.equal(c.update(points('fist'), (t += dt), 16 / 9).pose, 'palm');
+    const start = t;
+    let switched = 0;
+    for (let i = 0; i < 12; i++) {
+      const result = c.update(points('fist'), (t += dt), 16 / 9);
+      if (result.pose === 'fist') { switched = t - start; break; }
+    }
+    assert.ok(switched > 0 && switched <= 250, `${profile} took ${switched}ms to settle a fist`);
+  }
+});
 test('Christmas is local midnight with a holiday state and annual rollover', () => {
   assert.deepEqual(christmas(new Date(2026, 11, 24, 23, 59, 58)).values, [0, 0, 0, 2]);
   assert.equal(christmas(new Date(2026, 11, 25, 19)).holiday, true);

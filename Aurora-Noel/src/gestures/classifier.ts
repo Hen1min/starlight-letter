@@ -43,7 +43,7 @@ export function tripodPinch(
   middleRatio: number,
   held: boolean,
 ) {
-  const slack = held ? 0.065 : 0;
+  const slack = held ? 0.08 : 0;
   return (
     thumbIndex < 0.31 + slack &&
     thumbMiddle < 0.46 + slack &&
@@ -144,7 +144,7 @@ export class GestureClassifier {
     // Five gathered tips form a single point in front of the knuckles. In a fist
     // the tips curl back down towards the wrist, even if the thumb touches them.
     const allTips = [4, 8, 12, 16, 20];
-    const slack = this.pinch ? 0.06 : 0;
+    const slack = this.pinch ? 0.08 : 0;
     const tipCenter = { x: 0, y: 0, z: 0 };
     for (const i of allTips) {
       tipCenter.x += p[i].x / 5;
@@ -161,10 +161,10 @@ export class GestureClassifier {
     // Accept projected contact only when the index still reaches beyond its knuckle.
     const webcamContact = this.desktop && visiblePoint(raw[4]) && visiblePoint(raw[8]) &&
       !thumbUp && !victory &&
-      Math.hypot(p[4].x - p[8].x, p[4].y - p[8].y) / size < (this.pinch ? .49 : .36) &&
-      pinchGap < (this.pinch ? .68 : .57) &&
-      distance(p[8], p[0]) > distance(p[5], p[0]) + .08 * size &&
-      ratio[0] > .80;
+      Math.hypot(p[4].x - p[8].x, p[4].y - p[8].y) / size < (this.pinch ? .52 : .40) &&
+      pinchGap < (this.pinch ? .72 : .61) &&
+      distance(p[8], p[0]) > distance(p[5], p[0]) + .06 * size &&
+      ratio[0] > .76;
     this.pinch =
       gathered || tripod || webcamContact ||
       (visiblePoint(raw[4]) &&
@@ -189,9 +189,9 @@ export class GestureClassifier {
       this.since = time;
     }
     const pinchTransition = pose === 'pinch' || this.pose === 'pinch';
-    const pinchConfirm = this.desktop ? (pose === 'pinch' ? 80 : 170) : 90;
+    const pinchConfirm = this.desktop ? (pose === 'pinch' ? 60 : 130) : 80;
     const confirm =
-      pose === 'thumb' || pose === 'victory' ? 470 : pinchTransition ? pinchConfirm : cfg.confirmMs;
+      pose === 'thumb' || pose === 'victory' ? 300 : pinchTransition ? pinchConfirm : cfg.confirmMs;
     const changed =
       pose !== this.pose &&
       time - this.since >= confirm &&
