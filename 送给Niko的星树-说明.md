@@ -19,6 +19,23 @@ cd Aurora-Noel
 npm run preview -- --host 127.0.0.1 --port 8099
 ```
 
+## 自己上传到 Cloudflare Pages
+
+构建好的纯静态成品有两份等价的上传入口，已经放在工作区根目录：
+
+- 文件夹：`Niko的星树-Cloudflare上传`
+- 压缩包：`Niko的星树-Cloudflare上传包.zip`（约 20.3 MB，`index.html` 就在压缩包最外层）
+
+在 Cloudflare 控制台进入 **Workers & Pages → Create → Pages → Upload assets（直接上传）**，给项目起个名字，例如 `niko-starlight`，然后把上面的 zip 或文件夹拖进去，点部署即可。完成后 Cloudflare 会给出一个 `https://项目名.pages.dev` 的 HTTPS 地址，直接发微信。
+
+命令行也可以（第一次会让你在浏览器登录 Cloudflare）：
+
+```powershell
+npx wrangler pages deploy "Niko的星树-Cloudflare上传" --project-name niko-starlight
+```
+
+不要上传 `Aurora-Noel-Niko` 源码目录或其中的 `dist` 子目录本身；`dist` 里面的**内容**才是网站。上面的上传文件夹和 zip 已经从 `dist` 整理好。以后改了文案，在 `Aurora-Noel` 目录 `npm run build`，再把新的 `dist` 内容重新打进上传包即可。
+
 ## 给她加的心意
 
 - 首屏左上加入 **A GIFT OF STARLIGHT, JUST FOR YOU** 和手写感的 **Dear Niko,**
