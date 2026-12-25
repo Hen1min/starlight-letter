@@ -10,6 +10,7 @@ import { GestureController } from './gestures/GestureController';
 import type { CameraState } from './gestures/HandTracker';
 import { WishDeck } from './ui/wishes';
 import wishSource from '../code_artifact.md?raw';
+import { gift } from './personalization';
 const cleanupUI = drawUI(),
   host = $('#stage');
 let scene!: View;
@@ -42,7 +43,7 @@ try {
 } catch {
   /* The deck also works in memory. */
 }
-const wishes = new WishDeck(wishSource, storage);
+const wishes = new WishDeck(wishSource, storage, gift.firstWish);
 function sync() {
   document.body.dataset.gift = scene.opened ? 'open' : scene.focused ? 'focused' : 'idle';
   $('#gift-open').hidden = !scene.focused || scene.opened;

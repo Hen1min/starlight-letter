@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { WishDeck } from '../src/ui/wishes.ts';
 import { tripodPinch } from '../src/gestures/classifier.ts';
+import { gift } from '../src/personalization.ts';
 
 const source = readFileSync(new URL('../code_artifact.md', import.meta.url), 'utf8');
 const lines = source.trimEnd().split(/\r?\n/);
@@ -24,13 +25,8 @@ test('tripod pinch allows curled spare fingers and rejects a closed fist even wi
   assert.equal(tripodPinch(0.32, 0.49, 0.23, 0.55, 0.72, 0.73, true), false);
 });
 test('wish deck survives a reload, exhausts every note once, and never repeats at a round boundary', () => {
-  let value = null;
-  const storage = {
-    getItem: () => value,
-    setItem: (_, v) => {
-      value = v;
-    },
-  };
+  const data = new Map();
+  const storage = { getItem: key => data.get(key) ?? null, setItem: (key, value) => data.set(key, value) };
   let deck = new WishDeck(source, storage);
   const seen = new Set();
   let last;
@@ -47,4 +43,19 @@ test('wish deck survives a reload, exhausts every note once, and never repeats a
     setItem() { throw Error(); },
   });
   assert.ok(expected.has(withoutStorage.draw()));
+});
+
+test('the first gift opens with Niko’s personal note exactly once, including after a reload', () => {
+  assert.equal(gift.recipient, 'Niko');
+  assert.equal(gift.salutation, 'Dear Niko,');
+  assert.match(gift.firstWish, /^Dear Niko，圣诞快乐。/);
+  const giftData = new Map();
+  const storage = {
+    getItem: key => giftData.get(key) ?? null,
+    setItem: (key, value) => giftData.set(key, value),
+  };
+  const deck = new WishDeck(source, storage, gift.firstWish);
+  assert.equal(deck.draw(), gift.firstWish);
+  assert.ok(expected.has(deck.draw()));
+  assert.ok(expected.has(new WishDeck(source, storage, gift.firstWish).draw()));
 });

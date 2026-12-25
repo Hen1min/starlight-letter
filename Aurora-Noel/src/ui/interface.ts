@@ -4,6 +4,7 @@ import { bindDialog } from './dialog';
 import { bindLanguagePicker, languagePanel, languageTrigger } from './languagePicker';
 import { christmas } from './countdown';
 import goldFir from '../media/gold-fir.webp';
+import { gift } from '../personalization';
 const brand = '<span class="brand-name">Aurora <em>Noël</em></span>';
 export const instructions = [
   ['fist', '握拳', '星光聚合'],
@@ -38,7 +39,8 @@ export function drawUI() {
   <header class="top chrome"><div class="wordmark"><img src="${goldFir}" width="34" height="34" alt="">${brand}</div><div class="top-actions"><button id="guide" aria-label="操作指南">${icon('help')}<span>操作指南</span></button><button id="music" type="button" aria-label="背景音乐" aria-pressed="false"></button>${languageTrigger}</div></header>
   <audio id="bgm" preload="none" loop></audio>
   <main class="hero chrome">
-  <h1 lang="en" dir="ltr">Merry<br> <em>Christmas</em></h1><p class="wish">愿这个冬夜，所有美好都为你闪耀。</p>
+  <div class="dedication" lang="en" dir="ltr"><span class="dedication-kicker"><i aria-hidden="true">✦</i>${gift.kicker}<i aria-hidden="true">✦</i></span><p class="dedication-name">Dear <em>${gift.recipient}</em>,</p></div>
+  <h1 lang="en" dir="ltr">Merry<br> <em>Christmas</em></h1><p class="wish"><span class="wish-long">${gift.message}</span><span class="wish-short">${gift.shortMessage}</span><span class="gift-signature">${gift.signature}</span></p>
   <div class="clock"><div class="clock-heading"><span></span><b id="count-label">距离圣诞</b><span></span></div><div class="digits">${['天', '小时', '分钟', '秒'].map((u, i) => `<div><strong id="d${i}">00</strong><small>${u}</small></div>`).join('')}</div></div>
   <button id="camera" class="camera">${icon('hand')}<span>开启手势控制</span>${icon('arrow')}</button><span class="privacy" id="camera-note">摄像头画面仅在本机处理</span></main>
   <nav class="rail chrome" aria-label="场景控制">${control('snow', 'snow', '飘雪')}${control('orbit', 'orbit', '自动旋转')}${control('reset', 'reset', '重置视角')}<hr>${control('full', 'expand', '全屏')}${control('hide', 'eye', '隐藏界面')}</nav>
