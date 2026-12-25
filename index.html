@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#040e20" />
+    <meta name="description" content="这棵星树，是我为你点亮的。愿今夜的每一束星光，都替我落在你身旁。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:url" content="https://hen1min.github.io/starlight-letter/" />
+    <meta property="og:title" content="Dear Niko · 有一棵圣诞星树想送给你" />
+    <meta property="og:description" content="这棵星树，是我为你点亮的。愿今夜的每一束星光，都替我落在你身旁。" />
+    <meta property="og:image" content="https://hen1min.github.io/starlight-letter/share-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Dear Niko · 有一棵圣诞星树想送给你</title>
+    <link rel="icon" href="./star.svg" />
+    <link rel="preload" as="image" href="./assets/studio-reflections-Dmsva94D.png" />
+    <style>
+      .brand-name {
+        white-space: nowrap;
+      }
+      html,
+      body {
+        margin: 0;
+        background: #040c1b;
+        color: #f4e8cf;
+      }
+      #boot {
+        position: fixed;
+        inset: 42% 0 auto;
+        text-align: center;
+        color: #efdaa8;
+        font: italic 32px Georgia, serif;
+        z-index: 2;
+      }
+      #stage canvas, #ui { visibility: hidden; }
+      body.scene-ready #stage canvas, body.scene-ready #ui { visibility: visible; }
+      body[data-entrance="playing"] .hero,
+      body[data-entrance="playing"] .rail,
+      body[data-entrance="playing"] .bottom,
+      body[data-entrance="playing"] #guide { visibility: hidden; opacity: 0; }
+      #boot small {
+        display: block;
+        font: 12px sans-serif;
+        letter-spacing: 0.18em;
+        margin: 12px;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-DAhqnbVL.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/locale-DpQzYrBw.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DjSxc77_.css">
+  </head>
+  <body data-entrance="loading">
+    <div id="stage"></div>
+    <div id="boot" role="status"><span class="brand-name">Aurora Noël</span><small></small></div>
+    <script>
+      if (location.protocol === 'file:') {
+        var boot = document.getElementById('boot');
+        boot.style.cssText = 'inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#f6e8cf;font:16px/1.8 "Microsoft YaHei",system-ui,sans-serif;background:#040c1b;z-index:9999';
+        boot.innerHTML = '<div style="font:italic 32px Georgia,serif;color:#efdaa8;margin-bottom:22px">Aurora Noël</div><div style="font-weight:600;font-size:20px;margin-bottom:12px">请不要直接双击 index.html</div><div>这个页面需要通过 <b style="color:#efdaa8">http(s)://</b> 打开。<br>本地预览：双击项目里的「打开给Niko的星树.bat」。<br>发给她：把 Cloudflare 上传包传到 Cloudflare Pages。</div>';
+      }
+    </script>
+    <div id="ui" inert></div>
+  </body>
+</html>
