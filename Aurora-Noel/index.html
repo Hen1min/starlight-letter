@@ -52,6 +52,13 @@
   <body data-entrance="loading">
     <div id="stage"></div>
     <div id="boot" role="status"><span class="brand-name">Aurora Noël</span><small></small></div>
+    <script>
+      if (location.protocol === 'file:') {
+        var boot = document.getElementById('boot');
+        boot.style.cssText = 'inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#f6e8cf;font:16px/1.8 "Microsoft YaHei",system-ui,sans-serif;background:#040c1b;z-index:9999';
+        boot.innerHTML = '<div style="font:italic 32px Georgia,serif;color:#efdaa8;margin-bottom:22px">Aurora Noël</div><div style="font-weight:600;font-size:20px;margin-bottom:12px">请不要直接双击 index.html</div><div>这个页面需要通过 <b style="color:#efdaa8">http(s)://</b> 打开。<br>本地预览：双击项目里的「打开给Niko的星树.bat」。<br>发给她：把 Cloudflare 上传包传到 Cloudflare Pages。</div>';
+      }
+    </script>
     <div id="ui" inert></div>
     <script type="module" src="/src/start.ts"></script>
   </body>

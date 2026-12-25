@@ -22,5 +22,5 @@ if errorlevel 1 (
 echo.
 echo 正在点亮给 Niko 的星树：http://127.0.0.1:%PORT%/
 echo 关闭这个窗口就会停止本地预览。
-start "" "http://127.0.0.1:%PORT%/"
+start "" /b powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Milliseconds 1200; Start-Process 'http://127.0.0.1:%PORT%/'"
 python -m http.server %PORT% --bind 127.0.0.1 --directory "%SITE%"

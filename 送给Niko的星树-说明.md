@@ -12,6 +12,12 @@
 
 双击项目根目录的 **`打开给Niko的星树.bat`**，会打开 `http://127.0.0.1:8099/`。本地也需要用这个 HTTP 地址，不能直接双击 `index.html`，否则摄像头权限和 ES 模块会被浏览器拦住。
 
+> 注意：不要在工作区里直接双击 `Niko的星树-Cloudflare上传包.zip`，更不要点开压缩包里的 `index.html`。那是给 Cloudflare 上传用的压缩包，Windows 会把里面的网页当成 `file://` 打开，只显示 Aurora Noël 启动页；这不是网页坏了。想先在电脑上看，请双击下面这个脚本（保持弹出的黑色窗口不要关）：
+
+```text
+C:\Users\Admin（无密码）\Documents\deepseek-harness\default-workspace\点我本地预览.bat
+```
+
 也可以手动运行：
 
 ```powershell
