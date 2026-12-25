@@ -3,7 +3,7 @@
  * 想换称呼、署名或悄悄话，只改下面几行，再运行 `npm run build` 即可。
  */
 const recipient = 'Niko';
-const sender = ''; // 想署真名时填这里；留空就用「送你这棵星树的我」
+const sender = 'Min'; // 想换署名时改这里；留空就用「送你这棵星树的我」
 const signature = sender ? `—— ${sender}` : '—— 送你这棵星树的我';
 
 export const gift = {

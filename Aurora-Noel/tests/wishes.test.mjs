@@ -48,6 +48,8 @@ test('wish deck survives a reload, exhausts every note once, and never repeats a
 test('the first gift opens with Niko’s personal note exactly once, including after a reload', () => {
   assert.equal(gift.recipient, 'Niko');
   assert.equal(gift.salutation, 'Dear Niko,');
+  assert.equal(gift.signature, '—— Min');
+  assert.ok(gift.firstWish.endsWith('\n—— Min'));
   assert.match(gift.firstWish, /^Dear Niko，圣诞快乐。/);
   const giftData = new Map();
   const storage = {
