@@ -58,10 +58,8 @@ export function tr(source: string, params: Record<string,string> = {}): string {
   const value = (id !== undefined && pack?.messages[id]) || source;
   return value.replace(/\{(\w+)\}/g, (token, key: string) => params[key] ?? token);
 }
-export const cameraReason = (source: string) => sourceKeys.has(source) ? source : '摄像头连接失败';
 export const currentLocale = () => locale;
 function message(source: string): string {
-  if (source.startsWith('近距 · ')) return tr('近距 · {gesture}', { gesture: message(source.slice(5)) });
   const zoom = /^双手缩放 · (\d+)%$/.exec(source);
   return zoom ? tr('双手缩放 · {percent}%', { percent: number(Number(zoom[1])) }) : tr(source);
 }

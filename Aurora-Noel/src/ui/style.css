@@ -502,9 +502,9 @@ dialog .credits {
 }
 .guide-gestures {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  font-size: 12px;
+  grid-template-columns: 1fr;
+  gap: 9px;
+  font-size: 13px;
 }
 .guide-gestures div {
   display: flex;

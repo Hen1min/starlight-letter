@@ -1,13 +1,10 @@
-import { setText, cameraReason, setWish } from './locale';
+import { setText, setWish } from './locale';
 import { Scene } from './scene/Scene';
 import { Fallback } from './scene/Fallback';
 import type { View } from './scene/view';
 import { bindInput } from './ui/input';
 import { drawUI, $ } from './ui/interface';
-import { bindCameraSync } from './ui/cameraSync';
 import { bindMusic } from './ui/music';
-import { GestureController } from './gestures/GestureController';
-import type { CameraState } from './gestures/HandTracker';
 import { WishDeck } from './ui/wishes';
 import wishSource from '../code_artifact.md?raw';
 import { gift } from './personalization';
@@ -22,7 +19,7 @@ function boot() {
     host.replaceChildren();
     scene = new Fallback(host);
     host.dataset.renderer = 'canvas2d';
-    message('当前设备使用轻量画面，仍可触控或开启手势');
+    message('当前设备使用轻量画面，仍可触控游玩');
   }
 }
 
@@ -90,17 +87,6 @@ $('#wish-accept').onclick = () => {
   blur();
   $('#mode').focus({ preventScroll: true });
 };
-const cameraLabels: Record<CameraState, [string, string]> = {
-  OFF: ['开启手势控制', '摄像头画面仅在本机处理'],
-  REQUESTING: ['取消开启', '正在连接摄像头与本地模型…'],
-  LOADING_MODEL: ['取消开启', '摄像头已授权，正在加载本地手势模型…'],
-  INITIALIZING: ['取消开启', '正在初始化手势模型…'],
-  READY: ['关闭手势控制', '摄像头已连接'],
-  TRACKING: ['关闭手势控制', '已识别手部 · 手势控制中'],
-  NO_HAND: ['关闭手势控制', '请将一只手放入摄像头画面'],
-  DENIED: ['重新开启手势', '摄像头权限未开启'],
-  ERROR: ['重试手势控制', '摄像头连接失败'],
-};
 function zoom(factor: number) {
   scene.zoom = Math.max(0.68, Math.min(1.48, scene.zoom * factor));
   return scene.zoom;
@@ -114,59 +100,6 @@ function reset() {
   sync();
   message('视角已重置');
 }
-const updateCameraSync = bindCameraSync(() => gestures.tracker.stop());
-const gestures = new GestureController(
-  {
-    shape: (scatter) => {
-      if (!scene.opened) shape(scatter);
-    },
-    turn: (yaw, pitch) => {
-      if (!scene.opened) scene.motion.turnHand(scene, yaw, pitch);
-    },
-    blur: () => {
-      if (!scene.opened) blur();
-    },
-    open: openGift,
-    reading: () => scene.opened,
-    dismiss: blur,
-    focus: (x, y) => focus(x, y, true),
-    tracking: (active, palmOpen = false) => {
-      scene.tracking = active;
-      scene.motion.palmOpen = palmOpen;
-    },
-    zoom: (factor) => (scene.opened ? scene.zoom : zoom(factor)),
-    snow,
-    reset,
-    feedback: (gesture, text) => {
-      const note = $('#camera-note');
-      setText(note, text);
-      if (document.body.dataset.gesture !== gesture) document.body.dataset.gesture = gesture;
-    },
-  },
-  (state, reason) => {
-    if (scene instanceof Scene) {
-      scene.loadingCamera = state === 'LOADING_MODEL' || state === 'INITIALIZING';
-      scene.setCameraActive(['READY', 'TRACKING', 'NO_HAND'].includes(state));
-    }
-    document.body.dataset.camera = state;
-    delete document.body.dataset.gesture;
-    setText($('#camera span'), cameraLabels[state][0]);
-    setText($('#camera-note'), reason ? cameraReason(reason) : cameraLabels[state][1]);
-    $('#camera').setAttribute(
-      'aria-pressed',
-      String(['READY', 'TRACKING', 'NO_HAND'].includes(state)),
-    );
-    updateCameraSync(state, reason && cameraReason(reason));
-    if (reason && $('#camera-sync').hidden) message(cameraReason(reason));
-  },
-);
-document.body.dataset.camera = 'OFF';
-$('#camera').setAttribute('aria-pressed', 'false');
-$('#camera-note').setAttribute('aria-live', 'polite');
-$('#camera').onclick = () => {
-  if (['OFF', 'DENIED', 'ERROR'].includes(gestures.tracker.state)) void gestures.tracker.start();
-  else gestures.tracker.stop();
-};
 $('#mode').onclick = () => shape(!scene.scatter);
 $('#snow').onclick = snow;
 $('#orbit').onclick = () => {
@@ -227,10 +160,6 @@ const bindControls = () => bindInput(host, () => scene, {
   zoom,
   focus,
   blur: () => {
-    if (!$('#camera-sync').hidden) {
-      $('#sync-close').click();
-      return;
-    }
     blur();
     if (
       simulatedFull ||
@@ -256,7 +185,7 @@ function useFallback(previous: Scene) {
   scene.motion.tilt.velocity = previous.motion.tilt.velocity;
   Object.assign(scene, { scatter, auto, snow, yaw, pitch, zoom });
   host.dataset.renderer = 'canvas2d';
-  message('当前设备使用轻量画面，仍可触控或开启手势');
+  message('当前设备使用轻量画面，仍可触控游玩');
   void present(scene);
 }
 host.addEventListener('webglcontextlost', e => {
@@ -285,7 +214,6 @@ async function present(view: View) {
   }
   if (view !== scene || disposed) return;
   alignOverlay();
-  if (view instanceof Scene) view.onSlow = () => gestures.tracker.lowerResolution();
   let firstFrame = true;
   view.motion.onEntranceFrame = progress => {
     if (firstFrame) {
@@ -313,7 +241,6 @@ requestAnimationFrame(() => window.setTimeout(() => {
   void present(scene);
 }, 0));
 window.addEventListener('pagehide', (e) => {
-  gestures.tracker.stop();
   if (!e.persisted) {
     disposed = true;
     document.removeEventListener('visibilitychange', onVisibility);

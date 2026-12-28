@@ -9,17 +9,11 @@
     "check": "tsc --noEmit",
     "build": "npm run check && vite build",
     "preview": "vite preview",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "postinstall": "node scripts/assets.mjs",
-    "test:browser": "node tests/browser.mjs",
-    "test:music": "node tests/music.mjs",
-    "test:camera": "bash scripts/camera-fixture.sh && node tests/camera.mjs",
-    "test:compat": "bash scripts/camera-fixture.sh && node tests/compatibility.mjs"
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "5.2.8",
     "@fontsource/dm-sans": "5.2.8",
-    "@mediapipe/tasks-vision": "0.10.22-rc.20250304",
     "three": "0.180.0"
   },
   "devDependencies": {
